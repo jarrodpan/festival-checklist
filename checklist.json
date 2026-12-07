@@ -107,6 +107,13 @@
       "packed": false
     },
     {
+      "id": "broom",
+      "name": "Broom",
+      "category": "Shelter",
+      "have": false,
+      "packed": false
+    },
+    {
       "id": "mattress",
       "category": "Sleeping",
       "name": "Mattress",
