@@ -1,0 +1,516 @@
+{
+  "title": "Tanglewood 2026",
+  "items": [
+    {
+      "id": "gazebo",
+      "category": "Shelter",
+      "name": "Gazebo",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "gazebo-weights",
+      "category": "Shelter",
+      "name": "Gazebo weights",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "guy-ropes",
+      "category": "Shelter",
+      "name": "Guy ropes",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "pegs",
+      "category": "Shelter",
+      "name": "Pegs",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "tapestries",
+      "category": "Shelter",
+      "name": "Tapestries",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "outdoor-woven-rug",
+      "category": "Shelter",
+      "name": "Outdoor woven rug",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "camp-chairs",
+      "category": "Shelter",
+      "name": "Camp chairs",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "camp-couch",
+      "category": "Shelter",
+      "name": "Camp couch",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "folding-table",
+      "category": "Shelter",
+      "name": "Folding table",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "lighting",
+      "category": "Shelter",
+      "name": "Lighting",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "mattress",
+      "category": "Sleeping",
+      "name": "Mattress",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "sleeping-bag",
+      "category": "Sleeping",
+      "name": "Sleeping bag",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "pillow",
+      "category": "Sleeping",
+      "name": "Pillow",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "blanket",
+      "category": "Sleeping",
+      "name": "Blanket",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "window-screens",
+      "category": "Sleeping",
+      "name": "Window screens",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "window-shades",
+      "category": "Sleeping",
+      "name": "Window shades",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "earplugs",
+      "category": "Sleeping",
+      "name": "Earplugs",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "eye-mask",
+      "category": "Sleeping",
+      "name": "Eye mask",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "portable-sink",
+      "category": "Kitchen",
+      "name": "Portable sink",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "fresh-water-jerry-cans",
+      "category": "Kitchen",
+      "name": "Fresh water jerry cans",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "greywater-container",
+      "category": "Kitchen",
+      "name": "Greywater container",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "camp-stove",
+      "category": "Kitchen",
+      "name": "Camp stove",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "fuel",
+      "category": "Kitchen",
+      "name": "Fuel",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "lighter",
+      "category": "Kitchen",
+      "name": "Lighter",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "cookware",
+      "category": "Kitchen",
+      "name": "Cookware",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "cutlery",
+      "category": "Kitchen",
+      "name": "Cutlery",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "plates",
+      "category": "Kitchen",
+      "name": "Plates",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "cups",
+      "category": "Kitchen",
+      "name": "Cups",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "esky",
+      "category": "Kitchen",
+      "name": "Esky",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "ice-packs",
+      "category": "Kitchen",
+      "name": "Ice packs",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "food",
+      "category": "Kitchen",
+      "name": "Food",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "reusable-water-bottles",
+      "category": "Kitchen",
+      "name": "Reusable water bottles",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "dish-soap",
+      "category": "Kitchen",
+      "name": "Dish soap",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "sponge",
+      "category": "Kitchen",
+      "name": "Sponge",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "portable-shower",
+      "category": "Hygiene",
+      "name": "Portable shower",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "drainage-tray",
+      "category": "Hygiene",
+      "name": "Drainage tray",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "greywater-pump",
+      "category": "Hygiene",
+      "name": "Greywater pump",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "privacy-shelter",
+      "category": "Hygiene",
+      "name": "Privacy shelter",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "towels",
+      "category": "Hygiene",
+      "name": "Towels",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "toothbrush",
+      "category": "Hygiene",
+      "name": "Toothbrush",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "toothpaste",
+      "category": "Hygiene",
+      "name": "Toothpaste",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "toilet-paper",
+      "category": "Hygiene",
+      "name": "Toilet paper",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "hand-sanitiser",
+      "category": "Hygiene",
+      "name": "Hand sanitiser",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "sunscreen",
+      "category": "Hygiene",
+      "name": "Sunscreen",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "insect-repellent",
+      "category": "Hygiene",
+      "name": "Insect repellent",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "rubbish-bins",
+      "category": "Hygiene",
+      "name": "Rubbish bins",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "bin-liners",
+      "category": "Hygiene",
+      "name": "Bin liners",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "festival-outfits",
+      "category": "Clothing",
+      "name": "Festival outfits",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "warm-jacket",
+      "category": "Clothing",
+      "name": "Warm jacket",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "rain-jacket",
+      "category": "Clothing",
+      "name": "Rain jacket",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "underwear",
+      "category": "Clothing",
+      "name": "Underwear",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "socks",
+      "category": "Clothing",
+      "name": "Socks",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "boots",
+      "category": "Clothing",
+      "name": "Boots",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "sandals",
+      "category": "Clothing",
+      "name": "Sandals",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "hat",
+      "category": "Clothing",
+      "name": "Hat",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "sunglasses",
+      "category": "Clothing",
+      "name": "Sunglasses",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "roof-basket",
+      "category": "Car and tools",
+      "name": "Roof basket",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "roof-rack-net",
+      "category": "Car and tools",
+      "name": "Roof rack net",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "ratchet-straps",
+      "category": "Car and tools",
+      "name": "Ratchet straps",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "first-aid-kit",
+      "category": "Car and tools",
+      "name": "First aid kit",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "torch",
+      "category": "Car and tools",
+      "name": "Torch",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "spare-batteries",
+      "category": "Car and tools",
+      "name": "Spare batteries",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "power-bank",
+      "category": "Car and tools",
+      "name": "Power bank",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "charging-cables",
+      "category": "Car and tools",
+      "name": "Charging cables",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "duct-tape",
+      "category": "Car and tools",
+      "name": "Duct tape",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "multitool",
+      "category": "Car and tools",
+      "name": "Multitool",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "festival-ticket",
+      "category": "Essentials",
+      "name": "Festival ticket",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "photo-id",
+      "category": "Essentials",
+      "name": "Photo ID",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "wallet",
+      "category": "Essentials",
+      "name": "Wallet",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "phone",
+      "category": "Essentials",
+      "name": "Phone",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "medication",
+      "category": "Essentials",
+      "name": "Medication",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "hearing-protection",
+      "category": "Essentials",
+      "name": "Hearing protection",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "day-bag",
+      "category": "Essentials",
+      "name": "Day bag",
+      "have": false,
+      "packed": false
+    }
+  ]
+}
