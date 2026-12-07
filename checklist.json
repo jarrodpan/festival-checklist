@@ -464,6 +464,20 @@
       "packed": false
     },
     {
+      "id": "collapsible-hand-trolley",
+      "name": "Collapsible hand trolley",
+      "category": "Car and tools",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "beach-cart",
+      "name": "Beach cart",
+      "category": "Car and tools",
+      "have": false,
+      "packed": false
+    },
+    {
       "id": "festival-ticket",
       "category": "Essentials",
       "name": "Festival ticket",
