@@ -93,6 +93,20 @@
       "packed": false
     },
     {
+      "id": "string-lights",
+      "name": "String lights",
+      "category": "Shelter",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "laser-lights",
+      "name": "Laser lights",
+      "category": "Shelter",
+      "have": false,
+      "packed": false
+    },
+    {
       "id": "mattress",
       "category": "Sleeping",
       "name": "Mattress",
