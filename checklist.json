@@ -72,6 +72,20 @@
       "packed": false
     },
     {
+      "id": "clips",
+      "name": "Clips",
+      "category": "Shelter",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "flagpole",
+      "name": "Flagpole",
+      "category": "Shelter",
+      "have": false,
+      "packed": false
+    },
+    {
       "id": "mattress",
       "category": "Sleeping",
       "name": "Mattress",
