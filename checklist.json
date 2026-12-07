@@ -86,6 +86,13 @@
       "packed": false
     },
     {
+      "id": "clothes-pegs",
+      "name": "Clothes pegs",
+      "category": "Shelter",
+      "have": false,
+      "packed": false
+    },
+    {
       "id": "mattress",
       "category": "Sleeping",
       "name": "Mattress",
