@@ -1,3 +1,7 @@
+# Schema v2 — read this first
+
+The canonical checklist.json now contains master `items`, `profiles`, `festivals`, and shared `owned` (boolean map by stable ID). Each festival has `profiles` (ordered IDs), `add` (items), `overrides` (metadata by item ID), `exclude` (IDs), `packed` (boolean map), and notes. Resolve master, then each profile, then festival; each layer adds, overrides, then excludes. Shared owned overrides item.have; packed comes ONLY from the selected festival. Never write packed to master items. For generic additions edit master; for event-only additions or exclusions edit that festival. Never remove master items without reviewing dependencies. Use exact IDs and current blob SHA. CLI requests accept `festival` (default base), e.g. `{ "op":"summary", "festival":"tanglewood-2026" }`. The older examples below refer to schema v1; adapt status writes to the new maps. Do not emit the full data in connector calls.
+
 # Checklist agent instructions
 
 Canonical data: checklist.json. Do not manually scan or regenerate the item list. Use the GitHub connector in a single code-mode call to fetch, parse, resolve, and (for authorized edits) update the file. Emit only matches, changes and counts, never the full dataset unless requested.
