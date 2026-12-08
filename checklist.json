@@ -720,6 +720,14 @@
       "subcategory": "Supplements",
       "have": false,
       "packed": false
+    },
+    {
+      "id": "multi-vitamin",
+      "name": "Multi vitamin",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
     }
   ]
 }
