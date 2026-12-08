@@ -1,5 +1,5 @@
 {
-  "title": "Tanglewood 2026",
+  "title": "Master checklist",
   "items": [
     {
       "id": "gazebo",
@@ -720,14 +720,109 @@
       "subcategory": "Supplements",
       "have": false,
       "packed": false
-    },
-    {
-      "id": "multi-vitamin",
-      "name": "Multi vitamin",
-      "category": "Health",
-      "subcategory": "Supplements",
-      "have": false,
-      "packed": false
     }
-  ]
+  ],
+  "schemaVersion": 2,
+  "defaultFestival": "tanglewood-2026",
+  "profiles": {
+    "car-sleeping": {
+      "name": "Car sleeping",
+      "exclude": [],
+      "overrides": {
+        "mattress": {
+          "name": "Car mattress"
+        }
+      },
+      "add": []
+    },
+    "tent-sleeping": {
+      "name": "Tent sleeping",
+      "exclude": [
+        "window-screens",
+        "window-shades"
+      ],
+      "overrides": {},
+      "add": [
+        {
+          "id": "tent",
+          "name": "Tent",
+          "category": "Sleeping",
+          "subcategory": "Tent setup",
+          "have": false
+        },
+        {
+          "id": "tent-groundsheet",
+          "name": "Tent groundsheet",
+          "category": "Sleeping",
+          "subcategory": "Tent setup",
+          "have": false
+        }
+      ]
+    },
+    "extended-stay": {
+      "name": "Extended stay",
+      "exclude": [],
+      "overrides": {},
+      "add": [
+        {
+          "id": "extra-water",
+          "name": "Extra water capacity",
+          "category": "Kitchen",
+          "subcategory": "Water & washing",
+          "have": false
+        },
+        {
+          "id": "spare-clothes",
+          "name": "Extra changes of clothes",
+          "category": "Clothing",
+          "subcategory": "Basics",
+          "have": false
+        },
+        {
+          "id": "extra-power",
+          "name": "Extra power capacity",
+          "category": "Car and tools",
+          "subcategory": "Power & lighting",
+          "have": false
+        }
+      ]
+    }
+  },
+  "festivals": {
+    "tanglewood-2026": {
+      "name": "Tanglewood 2026",
+      "profiles": [
+        "car-sleeping"
+      ],
+      "exclude": [
+        "camp-stove",
+        "fuel",
+        "lighter",
+        "cookware"
+      ],
+      "overrides": {
+        "cutlery": {
+          "name": "Reusable cutlery"
+        },
+        "plates": {
+          "name": "Reusable non-glass plates"
+        },
+        "cups": {
+          "name": "Reusable non-glass cups"
+        },
+        "food": {
+          "name": "Ready-to-eat food (no campsite cooking)"
+        },
+        "reusable-water-bottles": {
+          "name": "Reusable non-glass water bottles"
+        }
+      },
+      "add": [],
+      "packed": {},
+      "notes": [
+        "No campsite cooking, glass, fire-related items or disposable crockery, per supplied festival requirements. Check all containers and accessories for compliance."
+      ]
+    }
+  },
+  "owned": {}
 }
