@@ -1,5 +1,46 @@
+// Schema v2: master items, reusable profiles and event overrides.
+function resolveFestival(data,id) {
+  const event=id==='base'?null:data.festivals?.[id];
+  if(id!=='base'&&!event)throw Error('Unknown festival: '+id);
+  const map=new Map(data.items.map(i=>[i.id,{...i}]));
+  for(const layer of [...(event?.profiles||[]).map(p=>{if(!data.profiles[p])throw Error('Unknown profile '+p);return data.profiles[p]}),...(event?[event]:[])]){
+    for(const i of layer.add||[])map.set(i.id,{...i});
+    for(const [k,v] of Object.entries(layer.overrides||{}))if(map.has(k))map.set(k,{...map.get(k),...v,id:k});
+    for(const k of layer.exclude||[])map.delete(k);
+  }
+  return {title:event?.name||data.title,items:[...map.values()].map(i=>({...i,have:data.owned?.[i.id]??i.have??false,packed:event?.packed?.[i.id]??false}))};
+}
+function operate(data,request){
+  if(data.schemaVersion!==2)return operateItems(data,request);
+  const id=request.festival||'base';
+  const view=resolveFestival(data,id);
+  if(request.op!=='batch')return operateItems(view,request);
+  const copy=JSON.parse(JSON.stringify(data));
+  const changes=[];
+  for(const ch of request.changes||[]){
+    const before=resolveFestival(copy,id);
+    const report=operateItems(before,{op:'batch',changes:[ch]});
+    const delta=report.changes[0];
+    if(ch.op==='add'){
+      const item=delta.item;
+      if(id==='base'){if(item.packed)throw Error('Packing requires a festival');copy.items.push(item)}
+      else{const event=copy.festivals[id];if(copy.items.some(i=>i.id===item.id)||Object.values(copy.profiles).some(p=>(p.add||[]).some(i=>i.id===item.id))||Object.values(copy.festivals).some(e=>(e.add||[]).some(i=>i.id===item.id)))throw Error('ID already exists; override existing item');(event.add??=[]).push({...item,packed:false});if(item.packed)(event.packed??={})[item.id]=true}
+    }else if(ch.op==='set'){
+      const key=delta.after.id;
+      if('have' in ch)(copy.owned??={})[key]=ch.have;
+      if('packed' in ch){if(id==='base')throw Error('Packing requires a festival');(copy.festivals[id].packed??={})[key]=ch.packed}
+      for(const field of ['name','category','subcategory'])if(field in ch){if(id==='base')copy.items.find(i=>i.id===key)[field]=ch[field];else{const event=copy.festivals[id];((event.overrides??={})[key]??={})[field]=ch[field]}}
+    }else if(ch.op==='remove'){
+      if(id==='base')throw Error('Master deletion requires explicit dependency review; use festival exclusion or edit master directly');
+      const event=copy.festivals[id];if(!(event.exclude??=[]).includes(delta.item.id))event.exclude.push(delta.item.id);
+    }
+    changes.push(delta);
+  }
+  if(!changes.length)throw Error('Expected nonempty batch');
+  return {data:copy,changes,summary:operateItems(resolveFestival(copy,id),{op:'summary'}).summary};
+}
 // Pure checklist operations; works in Node or a JS connector runtime.
-function operate(data, request) {
+function operateItems(data, request) {
   const copy=JSON.parse(JSON.stringify(data));
   const norm=s=>String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const find=q=>{const n=norm(q);if(!n)throw Error('Empty query');const exact=copy.items.filter(i=>i.id===n||norm(i.name)===n);return exact.length?exact:copy.items.filter(i=>norm(i.name).includes(n)||i.id.includes(n))};
