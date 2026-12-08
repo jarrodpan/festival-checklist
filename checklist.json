@@ -720,6 +720,38 @@
       "subcategory": "Supplements",
       "have": false,
       "packed": false
+    },
+    {
+      "id": "yoga-mats",
+      "name": "4 × yoga mats",
+      "category": "Sleeping",
+      "subcategory": "Tent interior",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "tent-carpet",
+      "name": "Tent carpet",
+      "category": "Sleeping",
+      "subcategory": "Tent interior",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "air-mattress",
+      "name": "Air mattress",
+      "category": "Sleeping",
+      "subcategory": "Tent interior",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "battery-powered-air-pump",
+      "name": "Battery-powered air pump",
+      "category": "Sleeping",
+      "subcategory": "Tent interior",
+      "have": false,
+      "packed": false
     }
   ],
   "schemaVersion": 2,
@@ -727,7 +759,12 @@
   "profiles": {
     "car-sleeping": {
       "name": "Car sleeping",
-      "exclude": [],
+      "exclude": [
+        "yoga-mats",
+        "tent-carpet",
+        "air-mattress",
+        "battery-powered-air-pump"
+      ],
       "overrides": {
         "mattress": {
           "name": "Car mattress"
