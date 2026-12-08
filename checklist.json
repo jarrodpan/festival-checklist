@@ -268,7 +268,7 @@
     {
       "id": "cutlery",
       "category": "Kitchen",
-      "name": "Cutlery",
+      "name": "Reusable cutlery",
       "have": false,
       "packed": false,
       "subcategory": "Dilly bag"
@@ -276,7 +276,7 @@
     {
       "id": "plates",
       "category": "Kitchen",
-      "name": "Plates",
+      "name": "Reusable non-glass plates",
       "have": false,
       "packed": false,
       "subcategory": "Dilly bag"
@@ -284,7 +284,7 @@
     {
       "id": "cups",
       "category": "Kitchen",
-      "name": "Cups",
+      "name": "Reusable non-glass cups",
       "have": false,
       "packed": false,
       "subcategory": "Dilly bag"
@@ -316,7 +316,7 @@
     {
       "id": "reusable-water-bottles",
       "category": "Kitchen",
-      "name": "Reusable water bottles",
+      "name": "Reusable non-glass water bottles",
       "have": false,
       "packed": false,
       "subcategory": "Food & drinks"
@@ -760,10 +760,27 @@
       ]
     },
     "extended-stay": {
-      "name": "Extended stay",
-      "exclude": [],
+      "name": "Extended stay (tent camping)",
+      "exclude": [
+        "window-screens",
+        "window-shades"
+      ],
       "overrides": {},
       "add": [
+        {
+          "id": "tent",
+          "name": "Tent",
+          "category": "Sleeping",
+          "subcategory": "Tent setup",
+          "have": false
+        },
+        {
+          "id": "tent-groundsheet",
+          "name": "Tent groundsheet",
+          "category": "Sleeping",
+          "subcategory": "Tent setup",
+          "have": false
+        },
         {
           "id": "extra-water",
           "name": "Extra water capacity",
@@ -801,20 +818,8 @@
         "cookware"
       ],
       "overrides": {
-        "cutlery": {
-          "name": "Reusable cutlery"
-        },
-        "plates": {
-          "name": "Reusable non-glass plates"
-        },
-        "cups": {
-          "name": "Reusable non-glass cups"
-        },
         "food": {
           "name": "Ready-to-eat food (no campsite cooking)"
-        },
-        "reusable-water-bottles": {
-          "name": "Reusable non-glass water bottles"
         }
       },
       "add": [],
