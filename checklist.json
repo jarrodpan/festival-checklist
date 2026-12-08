@@ -752,6 +752,24 @@
       "subcategory": "Tent interior",
       "have": false,
       "packed": false
+    },
+    {
+      "id": "portable-toilet",
+      "name": "Portable toilet",
+      "category": "Hygiene",
+      "subcategory": "Toilet setup",
+      "facilityRequirement": "toilets",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "toilet-waste-supplies",
+      "name": "Toilet waste collection and disposal supplies",
+      "category": "Hygiene",
+      "subcategory": "Toilet setup",
+      "facilityRequirement": "toilets",
+      "have": false,
+      "packed": false
     }
   ],
   "schemaVersion": 2,
@@ -863,8 +881,26 @@
       "packed": {},
       "notes": [
         "No campsite cooking, glass, fire-related items or disposable crockery, per supplied festival requirements. Check all containers and accessories for compliance."
-      ]
+      ],
+      "planning": {
+        "nights": 3,
+        "people": 1
+      }
     }
   },
-  "owned": {}
+  "owned": {},
+  "planningDefaults": {
+    "nights": 3,
+    "people": 1,
+    "offGrid": false,
+    "water": "unknown",
+    "toilets": "unknown",
+    "showers": "unknown",
+    "power": "unknown",
+    "food": "unknown",
+    "drinkingLitresPerDay": 3,
+    "utilityLitresPerDay": 2,
+    "showerLitresPerDay": 5,
+    "jerryCanLitres": 20
+  }
 }
