@@ -846,7 +846,7 @@
     "tanglewood-2026": {
       "name": "Tanglewood 2026",
       "profiles": [
-        "car-sleeping"
+        "extended-stay"
       ],
       "exclude": [
         "camp-stove",
