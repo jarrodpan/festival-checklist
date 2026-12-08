@@ -7,7 +7,7 @@ try {
   const args=process.argv.slice(2);
   if(!args[0]||args.slice(1).some(a=>a!=='--write'))throw Error('Usage: node tools/checklist.cjs <JSON request> [--write]');
   const request=JSON.parse(args[0]);
-  const operate=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'checklist-core.js'),'utf8')+'\noperate');
+  const operate=vm.runInNewContext(fs.readFileSync(path.join(root,'planning.js'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'checklist-core.js'),'utf8')+'\noperate');
   const result=operate(JSON.parse(fs.readFileSync(file,'utf8')),request);
   const {data,...report}=result;
   if(data&&args.includes('--write')){
