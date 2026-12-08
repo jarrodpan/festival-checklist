@@ -37,3 +37,6 @@ Run from the repository root:
 - node tools/checklist.cjs '{"op":"batch","changes":[{"op":"set","item":"gazebo","have":true}]}' --write
 
 Without --write, mutations are dry runs. Commit and push local writes separately. No GitHub token needed for the local CLI itself.
+
+## Subcategories
+Items have a `subcategory` string within their `category`. Preserve both fields on status updates; choose an existing appropriate subcategory for additions or create a meaningful new one. The CLI supports `subcategory` on add/set and as a list filter. Items lacking a subcategory display under General.
