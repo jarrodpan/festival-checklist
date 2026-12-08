@@ -8,11 +8,26 @@ function resolveFestival(data,id) {
     for(const [k,v] of Object.entries(layer.overrides||{}))if(map.has(k))map.set(k,{...map.get(k),...v,id:k});
     for(const k of layer.exclude||[])map.delete(k);
   }
-  return {title:event?.name||data.title,items:[...map.values()].map(i=>({...i,have:data.owned?.[i.id]??i.have??false,packed:event?.packed?.[i.id]??false}))};
+  return {title:event?.name||data.title,items:applyFestivalPlan([...map.values()].map(i=>({...i,have:data.owned?.[i.id]??i.have??false,packed:event?.packed?.[i.id]??false})),data,event)};
 }
 function operate(data,request){
   if(data.schemaVersion!==2)return operateItems(data,request);
   const id=request.festival||'base';
+  if(request.op==='plan'||request.op==='configure'){
+    if(id==='base'||!data.festivals?.[id])throw Error('Select a festival');
+    if(request.op==='plan')return {planning:festivalPlan(data,data.festivals[id])};
+    const copy=JSON.parse(JSON.stringify(data)),event=copy.festivals[id],patch=request.planning;
+    if(!patch||typeof patch!=='object'||Array.isArray(patch))throw Error('Expected planning settings');
+    const bounds={nights:[0,60],people:[1,50],drinkingLitresPerDay:[0,Infinity],utilityLitresPerDay:[0,Infinity],showerLitresPerDay:[0,Infinity],jerryCanLitres:[1,Infinity]};
+    for(const [k,v] of Object.entries(patch)){
+      if(k in bounds){if(typeof v!=='number'||!Number.isFinite(v)||v<bounds[k][0]||v>bounds[k][1]||(['nights','people'].includes(k)&&!Number.isInteger(v)))throw Error('Invalid '+k)}
+      else if(k==='offGrid'){if(typeof v!=='boolean')throw Error('Invalid '+k)}
+      else if(['water','toilets','showers','power','food'].includes(k)){if(!['unknown','provided','unavailable'].includes(v))throw Error('Invalid '+k)}
+      else throw Error('Unknown setting '+k);
+    }
+    event.planning={...event.planning,...patch};
+    return {data:copy,planning:festivalPlan(copy,event)};
+  }
   const view=resolveFestival(data,id);
   if(request.op!=='batch')return operateItems(view,request);
   const copy=JSON.parse(JSON.stringify(data));
