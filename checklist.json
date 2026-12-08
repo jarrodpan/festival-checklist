@@ -650,8 +650,72 @@
       "subcategory": "First aid & medication"
     },
     {
-      "id": "supplements",
-      "name": "Supplements",
+      "id": "multivitamin",
+      "name": "Multivitamin",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "lysine",
+      "name": "Lysine",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "alcar-ala",
+      "name": "ALCAR/ALA",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "magnesium",
+      "name": "Magnesium",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "l-theanine",
+      "name": "L-theanine",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "coq10",
+      "name": "CoQ10",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "vitamin-d",
+      "name": "Vitamin D",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "fish-oil",
+      "name": "Fish oil",
+      "category": "Health",
+      "subcategory": "Supplements",
+      "have": false,
+      "packed": false
+    },
+    {
+      "id": "electrolyte-powder",
+      "name": "Electrolyte powder",
       "category": "Health",
       "subcategory": "Supplements",
       "have": false,
