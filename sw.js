@@ -1,6 +1,6 @@
-const CACHE='festival-checklist-pwa-v1';
+const CACHE='festival-checklist-pwa-v2';
 const scope=self.registration.scope;
-const shell=['./','index.html','manifest.webmanifest','icon.svg','checklist.json'].map(p=>new URL(p,scope).href);
+const shell=['./','index.html','manifest.webmanifest','icon.svg','checklist.json','planning.js'].map(p=>new URL(p,scope).href);
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(shell.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})())});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('festival-checklist-pwa-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})())});
 self.addEventListener('fetch',event=>{
