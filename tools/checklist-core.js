@@ -7,7 +7,7 @@ function operate(data, request) {
   const summary=()=>({total:copy.items.length,have:copy.items.filter(i=>i.have).length,packed:copy.items.filter(i=>i.packed).length});
   if(request.op==='summary')return {summary:summary()};
   if(request.op==='search'||request.op==='list'){
-    const items=(request.query?find(request.query):copy.items).filter(i=>(!request.category||norm(i.category)===norm(request.category))&&(!request.status||({missing:!i.have,ready:i.have&&!i.packed,unpacked:!i.packed,packed:i.packed,have:i.have})[request.status]));
+    const items=(request.query?find(request.query):copy.items).filter(i=>(!request.category||norm(i.category)===norm(request.category))&&(!request.subcategory||norm(i.subcategory||'General')===norm(request.subcategory))&&(!request.status||({missing:!i.have,ready:i.have&&!i.packed,unpacked:!i.packed,packed:i.packed,have:i.have})[request.status]));
     return {items,summary:summary()};
   }
   if(request.op!=='batch'||!Array.isArray(request.changes)||!request.changes.length)throw Error('Expected nonempty batch');
@@ -17,10 +17,10 @@ function operate(data, request) {
       if(typeof c.name!=='string'||!c.name.trim()||typeof c.category!=='string'||!c.category.trim())throw Error('Name and category required');
       const id=norm(c.id||c.name);if(!id||copy.items.some(i=>i.id===id))throw Error('Duplicate or invalid ID: '+id);
       for(const k of ['have','packed'])if(k in c&&typeof c[k]!=='boolean')throw Error('Expected boolean '+k);
-      const item={id,name:c.name.trim(),category:c.category.trim(),have:c.have??false,packed:c.packed??false};copy.items.push(item);changes.push({op:'add',item});
+      const item={id,name:c.name.trim(),category:c.category.trim(),subcategory:c.subcategory?.trim()||'General',have:c.have??false,packed:c.packed??false};copy.items.push(item);changes.push({op:'add',item});
     }else if(c.op==='set'){
       const item=one(c.item),before={...item};let count=0;
-      for(const k of ['have','packed','name','category'])if(k in c){if(['have','packed'].includes(k)?typeof c[k]!=='boolean':typeof c[k]!=='string'||!c[k].trim())throw Error('Invalid '+k);item[k]=c[k];count++}
+      for(const k of ['have','packed','name','category','subcategory'])if(k in c){if(['have','packed'].includes(k)?typeof c[k]!=='boolean':typeof c[k]!=='string'||!c[k].trim())throw Error('Invalid '+k);item[k]=c[k];count++}
       if(!count)throw Error('No fields to set');changes.push({op:'set',before,after:{...item}});
     }else if(c.op==='remove'){
       const item=one(c.item);copy.items=copy.items.filter(i=>i.id!==item.id);changes.push({op:'remove',item});
