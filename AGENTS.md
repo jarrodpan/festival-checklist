@@ -44,3 +44,6 @@ Without --write, mutations are dry runs. Commit and push local writes separately
 
 ## Subcategories
 Items have a `subcategory` string within their `category`. Preserve both fields on status updates; choose an existing appropriate subcategory for additions or create a meaningful new one. The CLI supports `subcategory` on add/set and as a list filter. Items lacking a subcategory display under General.
+
+## Duration and facilities
+Each festival can set `planning` fields overriding `planningDefaults`: nights (0–60), people (1–50), offGrid (boolean), water/toilets/showers/power/food (`unknown`, `provided`, `unavailable`), drinkingLitresPerDay, utilityLitresPerDay, showerLitresPerDay, jerryCanLitres. CLI `plan` reads calculated values; `configure` accepts a `planning` patch and `festival` ID. The shared planning.js computes quantity hints and conditional toilet equipment after festival restrictions. Preserve all unrelated settings and statuses. Browser changes sync through existing GitHub save.
